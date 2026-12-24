@@ -1,0 +1,233 @@
+[
+  {
+    "name": "Shaniwar Wada",
+    "city": "Pune",
+    "latitude": 18.519075,
+    "longitude": 73.85545,
+    "category": "Historical",
+    "id": 1
+  },
+  {
+    "name": "Sinhagad Fort",
+    "city": "Pune",
+    "latitude": 18.365664,
+    "longitude": 73.755269,
+    "category": "Fort",
+    "id": 2
+  },
+  {
+    "name": "Aga Khan Palace",
+    "city": "Pune",
+    "latitude": 18.5523,
+    "longitude": 73.9015,
+    "category": "Historical",
+    "id": 3
+  },
+  {
+    "name": "Lohagad Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.70889,
+    "longitude": 73.47667,
+    "description": "Follow the rising line of gateways and look for the long spur called Vinchu Kata.",
+    "id": 4
+  },
+  {
+    "name": "Visapur Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.7225,
+    "longitude": 73.49,
+    "description": "Trace the stone walls around the broad plateau and look across to neighbouring Lohagad.",
+    "id": 5
+  },
+  {
+    "name": "Rajgad Fort",
+    "city": "Pune district",
+    "category": "Fort",
+    "latitude": 18.2459862,
+    "longitude": 73.6821929,
+    "description": "Explore the long ridges radiating from the central citadel. Suvela Machi is pictured here.",
+    "id": 6
+  },
+  {
+    "name": "Torna Fort",
+    "city": "Pune district",
+    "category": "Fort",
+    "latitude": 18.2760722,
+    "longitude": 73.6227167,
+    "description": "Look for the narrow ridges and steep slopes that give this hill fort its striking outline.",
+    "id": 7
+  },
+  {
+    "name": "Purandar Fort",
+    "city": "Saswad",
+    "category": "Fort",
+    "latitude": 18.283,
+    "longitude": 73.983,
+    "description": "See the twin hill landscape of Purandar and Vajragad. Check current entry restrictions before travelling.",
+    "id": 8
+  },
+  {
+    "name": "Tikona Fort",
+    "city": "Pawna",
+    "category": "Fort",
+    "latitude": 18.6317,
+    "longitude": 73.5128,
+    "description": "Look across the water towards the triangular summit that gives Tikona its name.",
+    "id": 9
+  },
+  {
+    "name": "Tung Fort",
+    "city": "Pawna",
+    "category": "Fort",
+    "latitude": 18.660273,
+    "longitude": 73.463142,
+    "description": "Spot the distinctive pointed peak rising above the Pawna reservoir.",
+    "id": 10
+  },
+  {
+    "name": "Rajmachi Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.825799,
+    "longitude": 73.3955267,
+    "description": "The hill forts of Shrivardhan and Manaranjan overlook the old mountain pass.",
+    "id": 11
+  },
+  {
+    "name": "Karnala Fort",
+    "city": "Panvel",
+    "category": "Fort",
+    "latitude": 18.88167,
+    "longitude": 73.11806,
+    "description": "Look for the basalt pinnacle above the forest of Karnala Bird Sanctuary.",
+    "id": 12
+  },
+  {
+    "name": "Karla Caves",
+    "city": "Lonavala",
+    "category": "Caves",
+    "latitude": 18.78333,
+    "longitude": 73.47056,
+    "description": "Look up at the ribbed ceiling of the great Buddhist prayer hall and compare the carved pillars on each side.",
+    "id": 13
+  },
+  {
+    "name": "Bhaja Caves",
+    "city": "Lonavala",
+    "category": "Caves",
+    "latitude": 18.72778,
+    "longitude": 73.48194,
+    "description": "Explore a rock-cut prayer hall and a group of stone stupas set into the hillside.",
+    "id": 14
+  },
+  {
+    "name": "Bedse Caves",
+    "city": "Maval",
+    "category": "Caves",
+    "latitude": 18.7477083,
+    "longitude": 73.532639,
+    "description": "Look for the tall columns at the entrance and the rows of small chambers in the monastery.",
+    "id": 15
+  },
+  {
+    "name": "Pataleshwar Cave Temple",
+    "city": "Pune",
+    "category": "Temple",
+    "latitude": 18.527,
+    "longitude": 73.849778,
+    "description": "Step into a rock-cut courtyard on Jangli Maharaj Road and look for the round stone pavilion.",
+    "id": 16
+  },
+  {
+    "name": "Raja Dinkar Kelkar Museum",
+    "city": "Pune",
+    "category": "Museum",
+    "latitude": 18.51083,
+    "longitude": 73.85444,
+    "description": "Explore everyday objects from across India, including lamps, musical instruments and carved doorways.",
+    "id": 17
+  },
+  {
+    "name": "Parvati Hill",
+    "city": "Pune",
+    "category": "Temple",
+    "latitude": 18.49722,
+    "longitude": 73.84667,
+    "description": "Climb the stone steps to the temple complex for a view over the city rooftops.",
+    "id": 18
+  },
+  {
+    "name": "Chaturshringi Temple",
+    "city": "Pune",
+    "category": "Temple",
+    "latitude": 18.5389889,
+    "longitude": 73.8282222,
+    "description": "Follow the steps from Senapati Bapat Road up to this hillside shrine.",
+    "id": 19
+  },
+  {
+    "name": "Jejuri",
+    "city": "Jejuri",
+    "category": "Temple",
+    "latitude": 18.275267,
+    "longitude": 74.160822,
+    "description": "Look for the hilltop Khandoba temple and the vivid yellow turmeric associated with its celebrations.",
+    "id": 20
+  },
+  {
+    "name": "Korigad Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.62028,
+    "longitude": 73.38556,
+    "description": "Explore the plateau, stone ramparts and ponds above the forested valleys.",
+    "id": 21
+  },
+  {
+    "name": "Matheran",
+    "city": "Matheran",
+    "category": "Nature",
+    "latitude": 18.9866,
+    "longitude": 73.2679,
+    "description": "Explore shaded paths and viewpoints along the edge of this hill station in the Western Ghats.",
+    "id": 22
+  },
+  {
+    "name": "Panshet Dam",
+    "city": "Panshet",
+    "category": "Nature",
+    "latitude": 18.37972,
+    "longitude": 73.61111,
+    "description": "Take in the reservoir landscape where the Ambi River meets the hills west of Pune.",
+    "id": 23
+  },
+  {
+    "name": "Shivneri Fort",
+    "city": "Junnar",
+    "category": "Fort",
+    "latitude": 19.199,
+    "longitude": 73.8595,
+    "description": "Follow the stone steps and gateways of the hill fort known as the birthplace of Chhatrapati Shivaji Maharaj.",
+    "id": 24
+  },
+  {
+    "name": "Khadakwasla Dam",
+    "city": "Pune",
+    "category": "Nature",
+    "latitude": 18.442697,
+    "longitude": 73.763713,
+    "description": "A reservoir on the Mutha River with wide views of the water and the hills along the route to Sinhagad.",
+    "id": 25
+  },
+  {
+    "name": "Dagdusheth Halwai Ganpati Temple",
+    "city": "Pune",
+    "category": "Temple",
+    "latitude": 18.51639,
+    "longitude": 73.85611,
+    "description": "A Ganesh temple in Pune’s old city known for its richly ornamented idol and elaborate Ganeshotsav celebrations.",
+    "id": 26
+  }
+]

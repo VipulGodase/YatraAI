@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Lohagad Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.70889,
+    "longitude": 73.47667,
+    "description": "Follow the rising line of gateways and look for the long spur called Vinchu Kata."
+  },
+  {
+    "name": "Visapur Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.7225,
+    "longitude": 73.49,
+    "description": "Trace the stone walls around the broad plateau and look across to neighbouring Lohagad."
+  },
+  {
+    "name": "Rajgad Fort",
+    "city": "Pune district",
+    "category": "Fort",
+    "latitude": 18.2459862,
+    "longitude": 73.6821929,
+    "description": "Explore the long ridges radiating from the central citadel. Suvela Machi is pictured here."
+  },
+  {
+    "name": "Torna Fort",
+    "city": "Pune district",
+    "category": "Fort",
+    "latitude": 18.2760722,
+    "longitude": 73.6227167,
+    "description": "Look for the narrow ridges and steep slopes that give this hill fort its striking outline."
+  },
+  {
+    "name": "Purandar Fort",
+    "city": "Saswad",
+    "category": "Fort",
+    "latitude": 18.283,
+    "longitude": 73.983,
+    "description": "See the twin hill landscape of Purandar and Vajragad. Check current entry restrictions before travelling."
+  },
+  {
+    "name": "Tikona Fort",
+    "city": "Pawna",
+    "category": "Fort",
+    "latitude": 18.6317,
+    "longitude": 73.5128,
+    "description": "Look across the water towards the triangular summit that gives Tikona its name."
+  },
+  {
+    "name": "Tung Fort",
+    "city": "Pawna",
+    "category": "Fort",
+    "latitude": 18.660273,
+    "longitude": 73.463142,
+    "description": "Spot the distinctive pointed peak rising above the Pawna reservoir."
+  },
+  {
+    "name": "Rajmachi Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.825799,
+    "longitude": 73.3955267,
+    "description": "The hill forts of Shrivardhan and Manaranjan overlook the old mountain pass."
+  },
+  {
+    "name": "Karnala Fort",
+    "city": "Panvel",
+    "category": "Fort",
+    "latitude": 18.88167,
+    "longitude": 73.11806,
+    "description": "Look for the basalt pinnacle above the forest of Karnala Bird Sanctuary."
+  },
+  {
+    "name": "Karla Caves",
+    "city": "Lonavala",
+    "category": "Caves",
+    "latitude": 18.78333,
+    "longitude": 73.47056,
+    "description": "Look up at the ribbed ceiling of the great Buddhist prayer hall and compare the carved pillars on each side."
+  },
+  {
+    "name": "Bhaja Caves",
+    "city": "Lonavala",
+    "category": "Caves",
+    "latitude": 18.72778,
+    "longitude": 73.48194,
+    "description": "Explore a rock-cut prayer hall and a group of stone stupas set into the hillside."
+  },
+  {
+    "name": "Bedse Caves",
+    "city": "Maval",
+    "category": "Caves",
+    "latitude": 18.7477083,
+    "longitude": 73.532639,
+    "description": "Look for the tall columns at the entrance and the rows of small chambers in the monastery."
+  },
+  {
+    "name": "Pataleshwar Cave Temple",
+    "city": "Pune",
+    "category": "Temple",
+    "latitude": 18.527,
+    "longitude": 73.849778,
+    "description": "Step into a rock-cut courtyard on Jangli Maharaj Road and look for the round stone pavilion."
+  },
+  {
+    "name": "Raja Dinkar Kelkar Museum",
+    "city": "Pune",
+    "category": "Museum",
+    "latitude": 18.51083,
+    "longitude": 73.85444,
+    "description": "Explore everyday objects from across India, including lamps, musical instruments and carved doorways."
+  },
+  {
+    "name": "Parvati Hill",
+    "city": "Pune",
+    "category": "Temple",
+    "latitude": 18.49722,
+    "longitude": 73.84667,
+    "description": "Climb the stone steps to the temple complex for a view over the city rooftops."
+  },
+  {
+    "name": "Chaturshringi Temple",
+    "city": "Pune",
+    "category": "Temple",
+    "latitude": 18.5389889,
+    "longitude": 73.8282222,
+    "description": "Follow the steps from Senapati Bapat Road up to this hillside shrine."
+  },
+  {
+    "name": "Jejuri",
+    "city": "Jejuri",
+    "category": "Temple",
+    "latitude": 18.275267,
+    "longitude": 74.160822,
+    "description": "Look for the hilltop Khandoba temple and the vivid yellow turmeric associated with its celebrations."
+  },
+  {
+    "name": "Korigad Fort",
+    "city": "Lonavala",
+    "category": "Fort",
+    "latitude": 18.62028,
+    "longitude": 73.38556,
+    "description": "Explore the plateau, stone ramparts and ponds above the forested valleys."
+  },
+  {
+    "name": "Matheran",
+    "city": "Matheran",
+    "category": "Nature",
+    "latitude": 18.9866,
+    "longitude": 73.2679,
+    "description": "Explore shaded paths and viewpoints along the edge of this hill station in the Western Ghats."
+  },
+  {
+    "name": "Panshet Dam",
+    "city": "Panshet",
+    "category": "Nature",
+    "latitude": 18.37972,
+    "longitude": 73.61111,
+    "description": "Take in the reservoir landscape where the Ambi River meets the hills west of Pune."
+  },
+  {
+    "name": "Shivneri Fort",
+    "city": "Junnar",
+    "category": "Fort",
+    "latitude": 19.199,
+    "longitude": 73.8595,
+    "description": "Follow the stone steps and gateways of the hill fort known as the birthplace of Chhatrapati Shivaji Maharaj."
+  }
+]

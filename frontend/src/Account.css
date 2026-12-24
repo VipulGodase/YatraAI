@@ -1,0 +1,40 @@
+.accountBtn{white-space:nowrap;gap:6px;font-size:15px}
+.accountBtn i{display:grid;place-items:center;border-radius:50%;background:#ffbe68;color:#173f35;width:26px;height:26px;font-style:normal}
+.accountPanel{width:min(94%,790px);color:#15372d;background:#fffdf9;text-shadow:none;font:15px DM,sans-serif}
+.accountBody{display:grid;grid-template-columns:39% 1fr;min-height:460px}
+.accountBody aside{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:32px;background:linear-gradient(#072e27ab,transparent 45%,#052720de),url('./assets/R1.webp') center/cover;color:white;font:bold 19px DM}
+.accountBody aside div:first-child{display:flex;align-items:center;gap:9px}
+.accountBody aside div:last-child{font:46px/1.1 Play,serif;max-width:190px}
+.accountFields{align-self:center;padding:48px 10% 32px;min-width:0;overflow-wrap:anywhere}
+.accountFields h2{font-size:34px;margin:12px 0 20px}
+.accountFields form{display:block;margin:16px 0 0;padding:0;background:none;border-radius:0;outline:0;box-shadow:none}
+.accountFields label{display:block;font-size:14px;font-weight:bold;margin:15px 0 0}
+.accountFields input{display:block;width:100%;background:white;color:#17372f;padding:12px 14px;margin-top:6px;border:1px solid #c7d6d0;border-radius:11px}
+.accountFields input:focus{outline:2px solid #157361}
+.passwordRow{position:relative}
+.passwordRow input{padding-right:67px}
+.passwordRow button{position:absolute;top:0;right:0;height:100%;padding:0 12px;background:none;color:#08614f;font-size:13px}
+.accountFields p{color:#51665e;font-size:13px;margin:8px 0 18px;line-height:1.55}
+.accountFields .submitAccount{background:#105949;color:white;width:100%;padding:14px;border-radius:30px}
+.accountFields [role=alert]{color:#a23126;margin:10px 0}
+.accountFields [role=status]{color:#136653}
+.switchAccount{margin:20px auto 0;color:#126451;font-size:14px}
+.profileBox b{font-size:22px}
+@media(max-width:820px){
+nav.wrap{flex-wrap:wrap;height:auto;min-height:75px;padding:12px 0;gap:12px}
+nav.wrap .location-btn{order:4;width:100%}
+nav.wrap .explore{display:none}
+}
+@media(max-width:640px){
+.accountBody{display:block;min-height:0}
+.accountBody aside{padding:22px 7%;background-position:center 40%}
+.accountBody aside div:last-child{display:none}
+.accountFields{padding:24px 7%}
+.accountFields h2{font-size:29px}
+.accountBtn{font-size:13px}
+}
+@media(max-width:420px){
+nav.wrap{gap:8px}nav.wrap .saved{padding:8px;font-size:12px}
+.accountBtn i{display:none}
+nav.wrap .brand{font-size:19px}
+}
