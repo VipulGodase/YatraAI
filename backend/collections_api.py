@@ -1,4 +1,6 @@
 """YatraAI browser sessions and private saved places. Run once to create tables."""
+from datetime import date, datetime, timedelta, timezone
+from sqlalchemy import Date, UniqueConstraint
 import hashlib
 import secrets
 import time
@@ -28,6 +30,15 @@ class Favourite(Base):
     __tablename__ = "favourites"
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     place_id = Column(Integer, ForeignKey("places.id", ondelete="CASCADE"), primary_key=True)
+
+
+class Visit(Base):
+    __tablename__ = "visits"
+    __table_args__ = (UniqueConstraint("user_id", "place_id", "visited_on"),)
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    place_id = Column(Integer, ForeignKey("places.id", ondelete="CASCADE"), nullable=False)
+    visited_on = Column(Date, nullable=False)
 
 
 def browser_only(request: Request, response: Response):
@@ -65,7 +76,9 @@ def require_user(request: Request, db: Session = Depends(session)):
 
 def state(db, user):
     ids = db.query(Favourite.place_id).filter_by(user_id=user.id).order_by(Favourite.place_id)
-    return {"profile": profile(user), "saved": [row[0] for row in ids]}
+    history = db.query(Visit).filter_by(user_id=user.id).order_by(Visit.visited_on.desc(), Visit.id.desc())
+    return {"profile": profile(user), "saved": [row[0] for row in ids],
+            "visits": [{"id": v.id, "place_id": v.place_id, "day": v.visited_on} for v in history]}
 
 
 @router.post("/login")
@@ -128,6 +141,32 @@ def remove(place_id: int, user: User = Depends(require_user), db: Session = Depe
     return state(db, user)
 
 
+@router.put("/visits/{place_id}/{day}")
+def record_visit(place_id: int, day: date, user: User = Depends(require_user), db: Session = Depends(session)):
+    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    if day > today:
+        raise HTTPException(422, "Choose today or an earlier date.")
+    if not db.get(Place, place_id):
+        raise HTTPException(404, "Unknown place.")
+    key = dict(user_id=user.id, place_id=place_id, visited_on=day)
+    if not db.query(Visit).filter_by(**key).first():
+        db.add(Visit(**key))
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            if not db.query(Visit).filter_by(**key).first():
+                raise
+    return state(db, user)
+
+
+@router.delete("/visits/{visit_id}")
+def remove_visit(visit_id: int, user: User = Depends(require_user), db: Session = Depends(session)):
+    db.query(Visit).filter_by(user_id=user.id, id=visit_id).delete()
+    db.commit()
+    return state(db, user)
+
+
 if __name__ == "__main__":
-    Base.metadata.create_all(engine, tables=[BrowserSession.__table__, Favourite.__table__])
-    print("Ready: browser_sessions and favourites")
+    Base.metadata.create_all(engine, tables=[BrowserSession.__table__, Favourite.__table__, Visit.__table__])
+    print("Ready: browser_sessions, favourites and visits")

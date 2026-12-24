@@ -95,5 +95,19 @@ export default function useCollection(){
       }
     })
   }
-  return {profile:account?.profile,login,logout,saved,toggle,ready,busy,message}
+  async function visit(path,method){
+    if(!account||!ready||locked.current)return false
+    return change(async()=>{
+      try{
+        setAccount(await call('/web/visits/'+path,method,null,account.profile.id))
+        return true
+      }catch(e){
+        if(e.status===401||e.status===409){
+          setAccount(null);setReady(false);setMessage('Session changed. Refresh to reconnect.')
+        }else setMessage(e.status===422?'Choose today or an earlier date.':'Could not confirm this change. Refresh and check your history.')
+        return false
+      }
+    })
+  }
+  return {profile:account?.profile,visits:account?.visits,visit,login,logout,saved,toggle,ready,busy,message}
 }

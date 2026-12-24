@@ -1,3 +1,4 @@
+import Dashboard from './Dashboard.jsx'
 import useCollection from './useCollection'
 import Account from "./Account.jsx"
 import PlaceMap from './PlaceMap.jsx'
@@ -200,6 +201,7 @@ export default function App(){
       {onlySaved&&ready&&<p>{collection.profile?'Saved to your YatraAI account':'Guest favourites on this browser'}</p>}
       <div className="controls">
         <div aria-live="polite">{loading?'Loading places…':results.length+' '+(results.length===1?'place':'places')}{nearby?' · Straight-line distances':''}</div>
+        {collection.profile&&ready&&!offline&&!loading&&<Dashboard key={collection.profile.id} collection={collection} places={places} show={show} photo={photo}/>}
         <button className="mapSwitch" aria-pressed={mapMode} onClick={()=>setMapMode(!mapMode)}>
           {mapMode?<Compass size={17}/>:<MapPin size={17}/>}{mapMode?'Show cards':'Show map'}
         </button>
@@ -252,6 +254,7 @@ export default function App(){
             {related.map(p=><button className="other" onClick={()=>show(p)} key={p.id}><img src={photo(p)} alt=""/>{p.name}<ChevronRight size={17}/></button>)}
           </>}
           {current.source&&<a className="read" href={current.source} target="_blank" rel="noreferrer">Further reading <ArrowUpRight size={14}/></a>}
+          {collection.profile&&ready&&!offline&&!loading&&<Dashboard key={collection.profile.id+'-'+detail.id} collection={collection} places={places} initial={detail} show={show} photo={photo}/>}
           {message&&<p role="alert">{message}</p>}<div className="actions">
             <button disabled={disabled} aria-pressed={saved.includes(detail.id)} onClick={()=>toggle(detail.id)}><Heart size={17} fill={saved.includes(detail.id)?'currentColor':'none'}/>{saved.includes(detail.id)?'Saved':'Save'}</button>
             <a href={maps(detail)} target="_blank" rel="noreferrer">Google Maps <ArrowUpRight size={17}/></a>

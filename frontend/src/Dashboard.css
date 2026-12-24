@@ -1,0 +1,42 @@
+.travelBtn{font:bold 14px DM;color:#0b5f4d}
+section>.travelBtn{margin:0 0 18px}
+dialog.journal{display:none;width:min(94vw,740px);height:auto;margin:auto;padding:0;background:#fffdf7;color:#173c34;font:15px/1.45 DM;text-align:left;max-height:90dvh}
+dialog.journal[open]{display:block}
+.journal div{margin-right:0;width:auto}
+.journalTop{position:relative;background:linear-gradient(110deg,#103b34 12%,#103b34b0 78%),url('./assets/R1.webp') center 40%/cover;color:white;padding:28px 6%}
+.journalTop small{color:#ffc575;font-size:10px}
+.journalTop h2{margin-right:38px;font-size:clamp(28px,4vw,42px);overflow-wrap:anywhere}
+.journalTop .heart{color:#173c34}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;font-size:13px}
+.totals div{border-left:2px solid #ffc575;padding-left:12px}
+.totals b{display:block;font-size:26px}
+.journalBody{padding:22px 6%}
+.journal .logRow{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;align-items:end;gap:12px}
+.logRow label{font:bold 13px DM;min-width:0}
+.journal .logRow select,.journal .logRow input{width:100%;height:44px;background:white;border-radius:10px;border:1px solid #cbd9d0;padding:8px;color:#173c34;display:block;margin-top:6px;font:14px DM;min-width:0}
+.logRow input:focus,.logRow select:focus{outline:2px solid #0d715c}
+.journal .logRow button{margin:0;height:44px;border-radius:12px;padding:0 18px;background:#105949;color:white}
+.journal [role=status]{margin-top:8px;font-size:14px;color:#0c6053}
+.journalTabs{display:flex;gap:22px;margin:18px 0 10px;border-bottom:1px solid #dbe1db}
+.journalTabs button{padding:8px 0;color:#526963;border-bottom:3px solid transparent}
+.journalTabs button[aria-pressed=true]{border-color:#105949;color:#105949}
+.journalItem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e0e7de}
+.journalItem>button:first-child{text-align:left}
+.journalItem img{width:60px;height:52px;border-radius:10px;flex-shrink:0}
+.journalItem div div{font:13px DM;color:#566965;margin-top:3px}
+.journalItem svg{flex-shrink:0}
+.removeVisit,.verifyRemove button{font-size:13px;color:#92402c;padding:7px 0}
+.verifyRemove button:last-child{color:#265d52}
+.statRow{display:grid;grid-template-columns:90px 1fr 20px;align-items:center;gap:12px;margin:14px 0}
+.statRow progress{width:100%;accent-color:#106052}
+.journal p{margin:18px 0}
+@media(max-width:640px){
+.journal .logRow{grid-template-columns:1fr auto}
+.logRow label:first-child{grid-column:1/-1}
+.journal .logRow button{padding:0 12px}
+.totals{font-size:12px}.totals div{padding-left:6px}
+.journalTabs{gap:14px;font-size:14px}
+.journalItem img{width:36px;height:42px}
+.journalItem{font-size:13px;flex-wrap:wrap}
+.controls .travelBtn{margin:0}
+}
