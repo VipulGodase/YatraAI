@@ -143,3 +143,8 @@ def get_nearby_places(
         )
 
     return nearby_places    
+
+from collections_api import router as collections_router
+
+app.include_router(collections_router)
+

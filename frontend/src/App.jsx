@@ -1,3 +1,4 @@
+import useCollection from './useCollection'
 import Account from "./Account.jsx"
 import PlaceMap from './PlaceMap.jsx'
 import React, {useEffect, useRef, useState} from 'react'
@@ -23,10 +24,6 @@ const credits = [
   ['Aga Khan Palace Isometric View.jpg','Suraj Biradar',4]
 ]
 const photo = p => p.image_url || photos[p.name] || punePhotos[p.name] || ridge
-function readSaved(){
-  try {const value=JSON.parse(localStorage.getItem('yatra-favorites'));return Array.isArray(value)?value:[]}
-  catch {return []}
-}
 export default function App(){
   const [userLocation, setUserLocation] = useState(null)
   const [locating, setLocating] = useState(false)
@@ -70,7 +67,8 @@ export default function App(){
   const [offline,setOffline]=useState(false)
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('All')
-  const [saved,setSaved]=useState(readSaved)
+  const collection=useCollection()
+  const {saved,toggle,ready,message}=collection
   const [onlySaved,setOnlySaved]=useState(false)
   const [index,setIndex]=useState(0)
   const [detail,setDetail]=useState(null)
@@ -79,6 +77,7 @@ export default function App(){
   const [mapMode,setMapMode]=useState(false)
   const [order,setOrder]=useState('default')
   const [loading,setLoading]=useState(true)
+  const disabled=!ready||collection.busy||offline||loading
   function show(p){
     setDetail(p)
     setTab('Highlights')
@@ -100,13 +99,11 @@ export default function App(){
       .finally(()=>{if(!controller.signal.aborted)setLoading(false)})
     return ()=>controller.abort()
   },[userLocation])
-  useEffect(()=>{try{localStorage.setItem('yatra-favorites',JSON.stringify(saved))}catch{}},[saved])
-  function toggle(id){setSaved(list=>list.includes(id)?list.filter(x=>x!==id):[...list,id])}
   function browse(favorites){
     setOnlySaved(favorites);setQuery('');setCategory('All')
     document.getElementById('explore').scrollIntoView()
   }
-  const results=places.filter(p=>(!onlySaved||saved.includes(p.id)) &&
+  const results=places.filter(p=>(!onlySaved||(ready&&!offline&&saved.includes(p.id))) &&
     (category==='All'||category===p.category) &&
     [p.name,p.city,p.category,guide(p).star,guide(p).aliases].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   if(order==='az') results.sort((a,b)=>a.name.localeCompare(b.name))
@@ -116,6 +113,7 @@ export default function App(){
   const related=detail?places.filter(p=>p.id!==detail.id&&(p.category===detail.category||p.city===detail.city||p.name===pairs[detail.name])).sort((a,b)=>Number(b.name===pairs[detail.name])-Number(a.name===pairs[detail.name])).slice(0,2):[]
   return <>
     <style>{`
+      button:disabled{opacity:.55;cursor:not-allowed}
       nav.wrap {gap: clamp(14px, 2.4vw, 36px)}
       nav .location-btn {
         background: #ffbc63;
@@ -156,7 +154,7 @@ export default function App(){
           {locating ? 'Locating…' : userLocation ? 'Refresh location' : 'My Location'}
         </button>
         <button className="saved" onClick={()=>browse(true)}><Heart size={18}/> Saved {saved.length>0 && saved.length}</button>
-        <Account />
+        <Account collection={collection} />
       </nav>
       <div className="wrap hero">
         <small>MAHARASHTRA &nbsp; / &nbsp; INDIA</small>
@@ -198,6 +196,8 @@ export default function App(){
             </button>)}
         </div>
       </div>
+      {message && <p role="alert">{message}</p>}
+      {onlySaved&&ready&&<p>{collection.profile?'Saved to your YatraAI account':'Guest favourites on this browser'}</p>}
       <div className="controls">
         <div aria-live="polite">{loading?'Loading places…':results.length+' '+(results.length===1?'place':'places')}{nearby?' · Straight-line distances':''}</div>
         <button className="mapSwitch" aria-pressed={mapMode} onClick={()=>setMapMode(!mapMode)}>
@@ -208,7 +208,7 @@ export default function App(){
           <option value="default">{nearby?'Nearest first':'Featured'}</option><option value="az">Name A–Z</option>
         </select>
       </div>
-      {offline&&<p className="notice">Offline preview · Using the bundled guides. Nearby distances need the local API.</p>}
+      {offline&&<p className="notice">Offline preview · Saving and distances need the local API.</p>}
       {mapMode && results.length>0 && <PlaceMap places={results} user={userLocation} nearby={nearby} photo={photo} show={show} guide={guide}/>}
       {!mapMode && <div className="grid">
         {results.map(p=><article key={p.id}>
@@ -220,10 +220,10 @@ export default function App(){
             <span className="blurb"><small>Main attraction</small>{guide(p).star}</span>
             <span className="bottom"><span>{guide(p).time && 'Allow '+guide(p).time}</span><b>View guide <ArrowUpRight size={16}/></b></span>
           </button>
-          <button className="heart" aria-pressed={saved.includes(p.id)} aria-label={'Save '+p.name} onClick={()=>toggle(p.id)}><Heart size={20} fill={saved.includes(p.id)?'currentColor':'none'}/></button>
+          <button className="heart" disabled={disabled} aria-pressed={saved.includes(p.id)} aria-label={'Save '+p.name} onClick={()=>toggle(p.id)}><Heart size={20} fill={saved.includes(p.id)?'currentColor':'none'}/></button>
         </article>)}
       </div>}
-      {!results.length && <div className="empty">{onlySaved?'No saved places here yet. Tap a heart to save a place.':'No places found.'} <button onClick={()=>browse(false)}>Show all places</button></div>}
+      {!results.length && <div className="empty">{onlySaved?(!ready||offline?'Reconnect to view saved places.':saved.length?'No saved places match this filter.':'No saved places here yet. Tap a heart to save a place.'):'No places found.'} <button onClick={()=>browse(false)}>Show all places</button></div>}
       <footer><PuneCredits/><details><summary>Photo credits</summary>Photos resized and converted to WebP under their original licenses.
         {credits.map(([file,author,v])=><p key={file}><a href={'https://commons.wikimedia.org/wiki/File:'+file.replaceAll(' ','_')}>{file}</a> by {author} · <a href={'https://creativecommons.org/licenses/by-sa/'+v+'.0/'}>CC BY-SA {v}.0</a></p>)}
       </details></footer>
@@ -252,8 +252,8 @@ export default function App(){
             {related.map(p=><button className="other" onClick={()=>show(p)} key={p.id}><img src={photo(p)} alt=""/>{p.name}<ChevronRight size={17}/></button>)}
           </>}
           {current.source&&<a className="read" href={current.source} target="_blank" rel="noreferrer">Further reading <ArrowUpRight size={14}/></a>}
-          <div className="actions">
-            <button aria-pressed={saved.includes(detail.id)} onClick={()=>toggle(detail.id)}><Heart size={17} fill={saved.includes(detail.id)?'currentColor':'none'}/>{saved.includes(detail.id)?'Saved':'Save'}</button>
+          {message&&<p role="alert">{message}</p>}<div className="actions">
+            <button disabled={disabled} aria-pressed={saved.includes(detail.id)} onClick={()=>toggle(detail.id)}><Heart size={17} fill={saved.includes(detail.id)?'currentColor':'none'}/>{saved.includes(detail.id)?'Saved':'Save'}</button>
             <a href={maps(detail)} target="_blank" rel="noreferrer">Google Maps <ArrowUpRight size={17}/></a>
           </div>
         </section>

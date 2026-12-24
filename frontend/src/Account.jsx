@@ -1,8 +1,8 @@
-import React, {useEffect, useRef, useState} from 'react'
+import React, {useRef, useState} from 'react'
 import {Compass, X} from './assets/icons'
 import './Account.css'
 
-const base='http://127.0.0.1:8000/auth'
+const base='http://'+window.location.hostname+':8000/auth'
 async function request(path, body, token, signal) {
   const response=await fetch(base+path, {
     method:body?'POST':'GET',
@@ -16,10 +16,10 @@ async function request(path, body, token, signal) {
   return response.json()
 }
 
-export default function Account(){
+export default function Account({collection}){
   const modal=useRef(null)
   const pending=useRef(null)
-  const [profile,setProfile]=useState(null)
+  const {profile, login, logout}=collection
   const [signup,setSignup]=useState(false)
   const [email,setEmail]=useState('')
   const [name,setName]=useState('')
@@ -28,14 +28,6 @@ export default function Account(){
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
   const [notice,setNotice]=useState('')
-  const [expires,setExpires]=useState(0)
-  useEffect(()=>{
-    if(!expires)return
-    const timer=setTimeout(()=>{
-      setProfile(null);setExpires(0);setNotice('Your session ended. Log in again to continue.')
-    },Math.max(0,expires-Date.now()))
-    return ()=>clearTimeout(timer)
-  },[expires])
   function reset(){
     pending.current?.abort()
     pending.current=null
@@ -56,11 +48,8 @@ export default function Account(){
         await request('/register',{name:name.trim(),...credentials},null,controller.signal)
         registered=true
       }
-      const {access_token}=await request('/login',credentials,null,controller.signal)
-      const user=await request('/me',null,access_token,controller.signal)
+      await login(credentials)
       if(pending.current!==controller)return
-      setProfile(user)
-      setExpires(Date.now()+30*60*1000)
       setPassword('');setVisible(false)
     }catch(err){
       if(pending.current!==controller)return
@@ -73,22 +62,23 @@ export default function Account(){
   }
   const label=signup?'Sign up':'Log in'
   return <>
-    <button className="accountBtn" onClick={()=>modal.current.showModal()}>
+    <button className="accountBtn" disabled={collection.busy} onClick={()=>modal.current.showModal()}>
       {profile?<><i>{profile.name.slice(0,1).toUpperCase()}</i>Profile</>:'Log in'}
     </button>
     <dialog className="accountPanel" ref={modal} aria-labelledby="accountTitle"
-      onClose={reset} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
+      onCancel={e=>{if(busy||collection.busy)e.preventDefault()}} onClose={reset} onClick={e=>{if(!busy&&!collection.busy&&e.target===modal.current)modal.current.close()}}>
       <div className="accountBody">
         <aside><div><Compass size={25}/> YatraAI</div><div>Explore <em>Pune.</em></div></aside>
-        <button aria-label="Close account" className="heart" onClick={()=>modal.current.close()}><X size={19}/></button>
+        <button disabled={busy||collection.busy} aria-label="Close account" className="heart" onClick={()=>modal.current.close()}><X size={19}/></button>
         <div className="accountFields">
           <small>YatraAI account</small>
           <h2 id="accountTitle">{profile?'Your profile':signup?'Create an account':'Welcome back'}</h2>
           {profile?<div className="profileBox">
             <b>{profile.name}</b><p>{profile.email}</p>
-            <p>You're signed in for this page. Refreshing or closing it ends your session. Saved places stay in this browser.</p>
+            <p>Your favourites follow your account. Guest saves stay on this browser. Your login lasts up to seven days.</p>
             <button className="submitAccount" onClick={()=>modal.current.close()}>Explore places</button>
-            <button className="switchAccount" onClick={()=>{reset();setProfile(null);setExpires(0);setNotice('You’re logged out.')}}>Log out</button>
+            {collection.message&&<p role="alert">{collection.message}</p>}
+            <button className="switchAccount" disabled={collection.busy} onClick={async()=>{if(await logout()){reset();setNotice('You’re logged out.')}}}>Log out</button>
           </div>:<>
             <div role="status">{notice}</div>
             <form className="accountForm" onSubmit={submit}>
