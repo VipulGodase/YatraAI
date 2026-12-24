@@ -1,3 +1,4 @@
+import Weather from './Weather.jsx'
 import Dashboard from './Dashboard.jsx'
 import useCollection from './useCollection'
 import Account from "./Account.jsx"
@@ -230,7 +231,7 @@ export default function App(){
         {credits.map(([file,author,v])=><p key={file}><a href={'https://commons.wikimedia.org/wiki/File:'+file.replaceAll(' ','_')}>{file}</a> by {author} · <a href={'https://creativecommons.org/licenses/by-sa/'+v+'.0/'}>CC BY-SA {v}.0</a></p>)}
       </details></footer>
     </main>
-    <dialog ref={dialog} aria-label={detail?.name} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+    <dialog onClose={()=>setTab("Highlights")} ref={dialog} aria-label={detail?.name} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       {detail&&<div className="spread">
         <div className="cover">
           <img src={photo(detail)} alt={detail.name}/>
@@ -241,8 +242,8 @@ export default function App(){
         <button className="heart" aria-label="Close guide" onClick={()=>dialog.current.close()}><X/></button>
         <section>
           <small>Main attraction</small><h3>{current.star}</h3>
-          <div className="tabs">{['Highlights','Plan a visit'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
-          {tab==='Highlights'?<>
+          <div className="tabs">{['Highlights','Plan a visit','Weather'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
+          {tab==='Weather'?<Weather key={detail.id} place={detail}/>:tab==='Highlights'?<>
             <p>{current.bio||detail.description}</p>
             {current.look.map((item,i)=><div className="line" key={item}><b>0{i+1}</b>{item}</div>)}
           </>:<>
@@ -253,7 +254,7 @@ export default function App(){
             {!!related.length&&<h4>Explore next</h4>}
             {related.map(p=><button className="other" onClick={()=>show(p)} key={p.id}><img src={photo(p)} alt=""/>{p.name}<ChevronRight size={17}/></button>)}
           </>}
-          {current.source&&<a className="read" href={current.source} target="_blank" rel="noreferrer">Further reading <ArrowUpRight size={14}/></a>}
+          {tab!=='Weather'&&current.source&&<a className="read" href={current.source} target="_blank" rel="noreferrer">Further reading <ArrowUpRight size={14}/></a>}
           {collection.profile&&ready&&!offline&&!loading&&<Dashboard key={collection.profile.id+'-'+detail.id} collection={collection} places={places} initial={detail} show={show} photo={photo}/>}
           {message&&<p role="alert">{message}</p>}<div className="actions">
             <button disabled={disabled} aria-pressed={saved.includes(detail.id)} onClick={()=>toggle(detail.id)}><Heart size={17} fill={saved.includes(detail.id)?'currentColor':'none'}/>{saved.includes(detail.id)?'Saved':'Save'}</button>

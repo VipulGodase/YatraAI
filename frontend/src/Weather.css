@@ -1,0 +1,25 @@
+.forecast{margin:16px 0;color:#25463e;font:14px/1.45 DM,sans-serif}
+.wxNow{padding:16px 20px;border-radius:18px;color:#fff;background:radial-gradient(circle at 98% -45%,#ffcd77 4%,transparent 42%),linear-gradient(120deg,#075044,#298276)}
+.wxNow.night{background:radial-gradient(circle at 98% -45%,#7996bd,transparent 47%),linear-gradient(120deg,#10293b,#245875)}
+.wxDate{font-size:12px;letter-spacing:.4px}
+.wxReading,.wxMetrics,.wxRow>div:nth-child(2){display:flex;align-items:center;gap:10px}
+.wxReading b{font-size:34px;letter-spacing:-1.5px}
+.wxReading svg{color:#ffcb7e}
+.wxMetrics{padding-top:9px;border-top:1px solid #ffffff50;justify-content:space-between;font-size:12px;margin-top:7px}
+.wxMetrics b{display:block;font-size:15px}
+.wxRow{display:grid;grid-template-columns:19% 42% 13% 26%;align-items:center;border-bottom:1px solid #d9e1da;padding:9px 0;font-size:13px}
+.wxRow svg{flex-shrink:0;color:#197465}
+.wxRow>:last-child{text-align:right}
+.wxHead,.wxSource{color:#506861;font-size:12px;margin-top:9px}
+.wxSource a{display:inline;padding:0;background:none;color:#08614f;text-decoration:underline}
+.retryWeather{padding:9px 16px;color:white;background:#105949;border-radius:28px;margin:10px 0}
+@media(max-width:480px){
+.spread .tabs{justify-content:space-between;gap:4px;font-size:13px}
+.wxRow{font-size:12px;grid-template-columns:21% 38% 14% 27%}
+.wxRow>div:nth-child(2){gap:3px;overflow-wrap:anywhere}
+.wxRow svg{display:none}
+.wxReading{gap:6px;font-size:13px}
+.wxReading b{font-size:28px}
+.wxNow{padding:12px}
+.wxHead{font-size:11px}
+}
