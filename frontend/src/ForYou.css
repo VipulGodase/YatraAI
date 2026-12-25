@@ -1,0 +1,15 @@
+.forYou{margin-top:28px;background:#103d35;color:#fffdf6;padding:20px 24px 24px;border-radius:20px}
+.pickHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pickHead h3{font:26px Play,serif;letter-spacing:-.03em;margin:0}
+.pickHead details{font-size:13px;color:#ffcc82}
+.pickHead details[open]{flex-basis:100%}
+.forYou p{color:#e0ece6;font-size:14px;line-height:1.6}
+.forYou p button{display:inline;text-decoration:underline;color:#ffcb80}
+.pickRow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pickRow button{padding:10px;border-radius:13px;background:#fffdf7;text-align:left;color:#173c34;justify-content:start;transition:transform .18s}
+.pickRow button:hover{transform:translateY(-2px);opacity:1;background:#fff3d9}
+.pickRow img{width:70px;height:78px;flex-shrink:0;border-radius:9px;object-fit:cover}
+.pickRow b{font-size:15px;line-height:1.2}
+.pickRow div div{margin-top:5px;font:13px/1.35 DM,sans-serif;color:#496360}
+.pickRow svg{margin-left:auto;flex-shrink:0}
+@media(max-width:1000px){.pickRow{grid-template-columns:1fr}.pickRow img{width:56px;height:58px}.forYou{padding:16px}.pickHead h3{font-size:22px}}

@@ -148,3 +148,7 @@ from collections_api import router as collections_router
 
 app.include_router(collections_router)
 
+from recommendations import router as recommendations_router
+
+app.include_router(recommendations_router)
+

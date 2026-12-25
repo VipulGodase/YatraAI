@@ -1,3 +1,4 @@
+import ForYou from './ForYou.jsx'
 import Weather from './Weather.jsx'
 import Dashboard from './Dashboard.jsx'
 import useCollection from './useCollection'
@@ -187,6 +188,7 @@ export default function App(){
       </div>
     </header>
     <main className="wrap" id="explore">
+      {ready && collection.profile && !offline && !loading && !onlySaved && !mapMode && !query.trim() && category==="All" && <ForYou key={collection.profile.id} collection={collection} places={places} photo={photo} show={show}/>}
       <div className="toolbar">
         <div><small>{onlySaved?'YOUR COLLECTION':'EXPLORE THE CITY'}</small>
         <h2>{onlySaved?'Saved places':query.trim()?'Search results':'Places to visit'}</h2></div>
