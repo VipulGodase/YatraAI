@@ -1,0 +1,16 @@
+.askGuide{margin:18px 0;font-size:14px}
+.guideIntro,.prompts{display:flex;align-items:center;gap:8px;color:#0d604e}
+.prompts{flex-wrap:wrap;margin:12px 0 18px}
+.prompts button{background:#eef4ee;border:1px solid #d2e3db;border-radius:18px;padding:7px 10px;font-size:12px}
+.prompts button:hover{background:#d7ebe1}
+.asked{background:#105949;color:white;padding:10px 15px;border-radius:16px 16px 2px 16px;margin:10px 0 12px auto;width:fit-content;max-width:90%;overflow-wrap:anywhere}
+.guideReply{padding:14px;background:#f2f1e9;border-radius:3px 16px 16px;overflow-wrap:anywhere}
+.guideReply small{font-size:10px;letter-spacing:1px}
+.guideReply p{margin:9px 0}
+.guideReply details,.guideCheck{font-size:13px;margin-top:9px}
+.guideReply details div{margin-top:8px}
+.guideReply summary,.askGuide [role=alert] button{font-weight:700;color:#0b6656}
+.askGuide .guideForm{margin:14px 0;padding:5px 6px 5px 15px;border:1px solid #b6ccc4;box-shadow:none}
+.guideForm button{padding:9px 16px}
+.spread .tabs{flex-wrap:wrap;gap:4px 18px}
+@media(max-width:520px){.spread .tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}}

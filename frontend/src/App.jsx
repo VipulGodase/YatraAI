@@ -1,3 +1,4 @@
+import AskGuide from './AskGuide.jsx'
 import ForYou from './ForYou.jsx'
 import Weather from './Weather.jsx'
 import Dashboard from './Dashboard.jsx'
@@ -244,8 +245,8 @@ export default function App(){
         <button className="heart" aria-label="Close guide" onClick={()=>dialog.current.close()}><X/></button>
         <section>
           <small>Main attraction</small><h3>{current.star}</h3>
-          <div className="tabs">{['Highlights','Plan a visit','Weather'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
-          {tab==='Weather'?<Weather key={detail.id} place={detail}/>:tab==='Highlights'?<>
+          <div className="tabs">{['Highlights','Plan a visit','Weather','Ask guide'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
+          {tab==='Ask guide'?<AskGuide key={detail.id} place={detail} />:tab==='Weather'?<Weather key={detail.id} place={detail}/>:tab==='Highlights'?<>
             <p>{current.bio||detail.description}</p>
             {current.look.map((item,i)=><div className="line" key={item}><b>0{i+1}</b>{item}</div>)}
           </>:<>

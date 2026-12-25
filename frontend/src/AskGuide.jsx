@@ -1,0 +1,68 @@
+import React,{useState,useRef,useEffect} from 'react'
+import {Compass} from './assets/icons'
+import './AskGuide.css'
+
+export default function AskGuide({place}){
+  const [question,setQuestion]=useState('')
+  const [asked,setAsked]=useState('')
+  const [result,setResult]=useState(null)
+  const [busy,setBusy]=useState(false)
+  const [error,setError]=useState('')
+  const pending=useRef(null)
+  useEffect(()=>()=>{pending.current?.abort();pending.current=null},[])
+  async function ask(text){
+    const q=text.trim()
+    if(q.length<2||pending.current)return
+    const controller=new AbortController()
+    pending.current=controller
+    const timer=setTimeout(()=>controller.abort(),48000)
+    setBusy(true);setResult(null);setAsked(q);setError('');setQuestion('')
+    try{
+      const r=await fetch('http://127.0.0.1:8000/guide/ask',{
+        method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+        body:JSON.stringify({place:place.name,question:q})
+      })
+      if(!r.ok)throw Error()
+      const data=await r.json()
+      if(pending.current===controller)setResult(data)
+    }catch{
+      if(pending.current===controller)setError('Guide unavailable. Check FastAPI and the /guide/ask route, then try again.')
+    }finally{
+      clearTimeout(timer)
+      if(pending.current===controller){pending.current=null;setBusy(false)}
+    }
+  }
+  return <div className="askGuide">
+    <div className="guideIntro"><Compass size={21}/><b>Ask about {place.name}</b></div>
+    <div className="prompts">{['What is the history?','What should I see?','What’s special and nearby?','Any visit tips?'].map(q=>
+      <button key={q} disabled={busy} onClick={()=>ask(q)}>{q}</button>)}</div>
+    <div aria-live="polite">
+      {asked&&<div className="asked">{asked}</div>}
+      {busy&&<div role="status">Looking through the guide…</div>}
+      {error&&<div role="alert">{error}<button onClick={()=>ask(asked)}>Retry</button></div>}
+      {result&&<div className="guideReply">
+        <small>{result.mode==='local'?'YatraAI guide':result.mode==='generated'?'AI answer':result.mode==='excerpts'?'Guide excerpts · AI unavailable':'Guide limit'}</small>
+        <p>{result.answer}</p>
+        {result.nearby?.length>0 && <>
+          <ol style={{paddingLeft:22}}>
+            {result.nearby.map(p=><li key={p.name} style={{marginBottom:9}}>
+              <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', Maharashtra, India')}
+                 target="_blank" rel="noreferrer" style={{display:'inline',padding:0,background:'none',color:'#105949',textDecoration:'underline'}}>{p.name}</a>
+              {' · '+p.km.toFixed(1)+' km'}
+            </li>)}
+          </ol>
+          <div className="guideCheck">Road distances may be longer. Tap a name to open Google Maps.</div>
+        </>}
+        {result.excerpts.length>0&&<details open={result.mode!=='generated'}>
+          <summary>Guide passages ({result.excerpts.length})</summary>
+          {result.excerpts.map(item=><div key={item.label}><b>{item.label}</b> · {item.text}</div>)}
+        </details>}
+        {result.mode==='generated'&&<div className="guideCheck">Check the passages above for accuracy.</div>}
+      </div>}
+    </div>
+    <form className="guideForm" onSubmit={e=>{e.preventDefault();ask(question)}}>
+      <input aria-label="Ask about the destination" placeholder="Ask a question…" value={question} disabled={busy} maxLength={300} onChange={e=>setQuestion(e.target.value)}/>
+      <button disabled={busy||question.trim().length<2}>Ask</button>
+    </form>
+  </div>
+}

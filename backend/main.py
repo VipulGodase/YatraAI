@@ -152,3 +152,7 @@ from recommendations import router as recommendations_router
 
 app.include_router(recommendations_router)
 
+from history_guide import router as guide_router
+
+app.include_router(guide_router)
+
