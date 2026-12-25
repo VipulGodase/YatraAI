@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/auth/:path*",
+      "destination": "https://yatraai-backend-wze9.onrender.com/auth/:path*"
+    },
+    {
+      "source": "/places",
+      "destination": "https://yatraai-backend-wze9.onrender.com/places"
+    },
+    {
+      "source": "/nearby",
+      "destination": "https://yatraai-backend-wze9.onrender.com/nearby"
+    },
+    {
+      "source": "/guide/ask",
+      "destination": "https://yatraai-backend-wze9.onrender.com/guide/ask"
+    },
+    {
+      "source": "/itinerary",
+      "destination": "https://yatraai-backend-wze9.onrender.com/itinerary"
+    }
+  ]
+}

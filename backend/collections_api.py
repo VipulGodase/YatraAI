@@ -1,6 +1,7 @@
 """YatraAI browser sessions and private saved places. Run once to create tables."""
 from datetime import date, datetime, timedelta, timezone
 from sqlalchemy import Date, UniqueConstraint
+import os
 import hashlib
 import secrets
 import time
@@ -42,9 +43,16 @@ class Visit(Base):
 
 
 def browser_only(request: Request, response: Response):
-    # Local Vite origins only. Require a custom header to prevent simple cross-site requests.
-    if (request.headers.get("origin") not in {"http://localhost:5173", "http://127.0.0.1:5173"}
-            or request.headers.get("x-yatra") != "web"):
+    # Vercel proxies /auth/web on the same origin. Browsers may omit
+    # Origin for a same-origin GET. Keep writes restricted to an exact origin.
+    allowed = {"http://localhost:5173", "http://127.0.0.1:5173"}
+    production = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+    if production.startswith("https://"):
+        allowed.add(production)
+    origin = request.headers.get("origin")
+    same_read = (request.method == "GET" and origin is None
+                 and request.headers.get("sec-fetch-site") in (None, "same-origin"))
+    if (origin not in allowed and not same_read) or request.headers.get("x-yatra") != "web":
         raise HTTPException(403, "Use the YatraAI web app.")
     response.headers["Cache-Control"] = "no-store"
 
@@ -97,7 +105,7 @@ def sign_in(data: Login, request: Request, response: Response, db: Session = Dep
     db.add(BrowserSession(digest=digest(token), user_id=user.id, expires=now+LIFETIME))
     db.commit()
     response.set_cookie(COOKIE, token, max_age=LIFETIME, httponly=True, samesite="strict",
-                        secure=request.url.scheme == "https", path="/auth/web")
+                        secure=request.url.scheme == "https" or request.headers.get("origin", "").startswith("https://"), path="/auth/web")
     return state(db, user)
 
 

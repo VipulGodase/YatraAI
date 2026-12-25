@@ -1,3 +1,4 @@
+import {apiBase} from './apiBase.js'
 import React,{useState,useRef,useEffect} from 'react'
 import {Compass} from './assets/icons'
 import './AskGuide.css'
@@ -23,7 +24,7 @@ export default function AskGuide({place}){
     setSentContext(previous);setContext(null)
     setBusy(true);setResult(null);setAsked(q);setError('');setQuestion('')
     try{
-      const r=await fetch('http://127.0.0.1:8000/guide/ask',{
+      const r=await fetch(apiBase+'/guide/ask',{
         method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
         body:JSON.stringify({place:place.name,question:q,previous})
       })

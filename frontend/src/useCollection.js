@@ -1,6 +1,7 @@
+import {apiBase} from './apiBase.js'
 import {useEffect, useRef, useState} from 'react'
 
-const base = 'http://' + window.location.hostname + ':8000/auth'
+const base = apiBase+'/auth'
 const guestKey = 'yatra-favorites'
 function guestList(){
   try {
@@ -13,7 +14,7 @@ async function call(path,method='GET',body,id){
   if(id) headers['X-Account']=String(id)
   if(body) headers['Content-Type']='application/json'
   const res=await fetch(base+path,{method,headers,credentials:'include',
-    body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)})
+    body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(90000)})
   if(!res.ok){
     const err=new Error('Request failed')
     err.status=res.status

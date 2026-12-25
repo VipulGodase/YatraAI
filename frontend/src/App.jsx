@@ -1,3 +1,4 @@
+import {apiBase} from './apiBase.js'
 import DayPlan from "./DayPlan.jsx"
 import AskGuide from './AskGuide.jsx'
 import ForYou from './ForYou.jsx'
@@ -94,7 +95,7 @@ export default function App(){
     if(window.location.protocol==='file:'){setOffline(true);setLoading(false);return}
     setLoading(true)
     const options=userLocation ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(userLocation)} : {}
-    fetch('http://127.0.0.1:8000/'+(userLocation?'nearby':'places'),{...options,signal:controller.signal})
+    fetch(apiBase+'/'+(userLocation?'nearby':'places'),{...options,signal:controller.signal})
       .then(r=>{if(!r.ok) throw Error();return r.json()})
       .then(data=>{
         if(!Array.isArray(data))throw Error()
@@ -216,7 +217,7 @@ export default function App(){
           <option value="default">{nearby?'Nearest first':'Featured'}</option><option value="az">Name A–Z</option>
         </select>
       </div>
-      {offline&&<p className="notice">Offline preview · Saving and distances need the local API.</p>}
+      {offline&&<p className="notice">Offline preview · Saving and distances need the API.</p>}
       {mapMode && results.length>0 && <PlaceMap places={results} user={userLocation} nearby={nearby} photo={photo} show={show} guide={guide}/>}
       {!mapMode && <div className="grid">
         {results.map(p=><article key={p.id}>

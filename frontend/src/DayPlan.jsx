@@ -1,3 +1,4 @@
+import {apiBase} from './apiBase.js'
 import React,{useState} from 'react'
 import {Compass,ArrowUpRight,ChevronRight} from './assets/icons'
 import './DayPlan.css'
@@ -49,8 +50,8 @@ export default function DayPlan({places,location,saved,photo,show,disabled}){
     setBusy(true);setReply(null);setError('')
     const {useLocation,prioritize,...prefs}=options
     try{
-      const r=await fetch('http://127.0.0.1:8000/itinerary',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({...prefs,budget:{use_fees:autoFees,...Object.fromEntries(fields.map(([key])=>[key,key==='entry'&&autoFees&&!options.allow_unknown?100:amounts[key]===""?null:Number(amounts[key])]))},origin:useLocation&&location?location:null,favourites:prioritize?saved:[]}),signal:AbortSignal.timeout(40000)})
+      const r=await fetch(apiBase+'/itinerary',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...prefs,budget:{use_fees:autoFees,...Object.fromEntries(fields.map(([key])=>[key,key==='entry'&&autoFees&&!options.allow_unknown?100:amounts[key]===""?null:Number(amounts[key])]))},origin:useLocation&&location?location:null,favourites:prioritize?saved:[]}),signal:AbortSignal.timeout(90000)})
       const data=await r.json()
       if(!r.ok){setError(typeof data.detail==='string'&&[422,503].includes(r.status)?data.detail:'Could not build a trip. Check the planner service and try again.');return}
       if(!data.trip_date){setError('Update itinerary.py and restart FastAPI to enable visit hours.');return}

@@ -1,8 +1,9 @@
+import {apiBase} from './apiBase.js'
 import React, {useRef, useState} from 'react'
 import {Compass, X} from './assets/icons'
 import './Account.css'
 
-const base='http://'+window.location.hostname+':8000/auth'
+const base=apiBase+'/auth'
 async function request(path, body, token, signal) {
   const response=await fetch(base+path, {
     method:body?'POST':'GET',
@@ -39,7 +40,7 @@ export default function Account({collection}){
     if(signup&&!name.trim()){setError('Enter your name.');return}
     const controller=new AbortController()
     pending.current=controller
-    const timer=setTimeout(()=>controller.abort(),15000)
+    const timer=setTimeout(()=>controller.abort(),90000)
     const credentials={email:email.trim(),password}
     let registered=false
     setBusy(true);setError('');setNotice('')
@@ -54,7 +55,7 @@ export default function Account({collection}){
     }catch(err){
       if(pending.current!==controller)return
       if(registered){setSignup(false);setNotice('Account created. Please log in.')}
-      setError(controller.signal.aborted?'Request timed out. Try again.':err instanceof TypeError?'Cannot reach FastAPI. Check that the backend is running on port 8000.':err.message)
+      setError(controller.signal.aborted?'Request timed out. Try again.':err instanceof TypeError?'Cannot reach FastAPI. Check that the backend is running.':err.message)
     }finally{
       clearTimeout(timer)
       if(pending.current===controller){pending.current=null;setBusy(false)}

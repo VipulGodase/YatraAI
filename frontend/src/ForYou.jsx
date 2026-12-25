@@ -1,3 +1,4 @@
+import {apiBase} from './apiBase.js'
 import React, {useEffect, useState} from 'react'
 import {ArrowUpRight} from './assets/icons'
 import './ForYou.css'
@@ -17,7 +18,7 @@ export default function ForYou({collection,places,photo,show}){
     setError(false)
     setItems(null)
     const timer=setTimeout(()=>controller.abort(),10000)
-    fetch('http://'+window.location.hostname+':8000/auth/web/recommendations',{
+    fetch(apiBase+'/auth/web/recommendations',{
       credentials:'include',cache:'no-store',signal:controller.signal,
       headers:{'X-Yatra':'web','X-Account':String(account)}
     }).then(async r=>{
