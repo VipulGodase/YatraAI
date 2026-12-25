@@ -1,5 +1,6 @@
 """English Wikipedia + local MiniLM retrieval, with BM25 fallback."""
 import json
+import cloud_ai
 import math
 import os
 import re
@@ -24,6 +25,8 @@ def article(title):
     # The user's question, browser ID and account details are never sent to Wikipedia.
     params = urlencode(dict(action="query", format="json", formatversion=2,
                             prop="extracts|info", explaintext=1, redirects=1, titles=title))
+    if "|" in title:
+        params += "&exintro=1&exlimit=2"
     req = Request("https://en.wikipedia.org/w/api.php?"+params, headers={
         "User-Agent": os.getenv("YATRA_WIKI_AGENT", "YatraAI/1.0 (local student travel guide; English Wikipedia extracts)")})
     with urlopen(req, timeout=8) as response:
@@ -55,6 +58,8 @@ def wiki(title, hour):
 
 
 def embed(texts):
+    if cloud_ai.provider() != "ollama":
+        raise OSError("Using keyword search")
     body=json.dumps({"model":"all-minilm","input":texts}).encode()
     req=Request("http://127.0.0.1:11434/api/embed",data=body,headers={"Content-Type":"application/json"})
     with urlopen(req,timeout=18) as res:
@@ -78,6 +83,13 @@ def document_vectors(texts):
 def rank(name,question,chunks):
     texts=tuple(item["text"] for item in chunks)
     terms=set(tokens(question))-STOP-set(tokens(name))
+    if terms & {"gates","gate","entrance","entrances","darwaja"}:
+        terms.difference_update({"name","names","two","called","tell","me","please"})
+    for synonyms in ({"gate","gates","entrance","entrances","darwaja"},
+                     {"battle","fought","war","siege"},{"died","death","killed"},
+                     {"tanaji","tanhaji"},{"builder","commissioned","built","constructed"}):
+        if terms & synonyms:
+            terms.update(synonyms)
     if terms & {"built","founded","build","constructed","builder"}:
         terms.update(("constructed","built","founded"))
     docs=[Counter(tokens(t)) for t in texts]
@@ -109,8 +121,25 @@ def rank(name,question,chunks):
             continue
         score=(0.58*sim+0.42*lex[i] if semantics else lex[i])+(0.6 if intro else 0)
         ranked.append((score,i))
+    if {"gates", "entrances"} & set(tokens(question)):
+        specific = [row for row in ranked if
+                    {"gates","entrances","darwaja"} & set(docs[row[1]])]
+        if specific:
+            ranked = specific
     ranked.sort(key=lambda row:-row[0])
-    return [chunks[i] for _,i in ranked[:3]],("MiniLM + BM25" if semantics else "BM25 keywords")
+    # Reserve space for place-specific evidence when a related article dominates.
+    selected = []
+    counts = Counter()
+    for _,i in ranked:
+        item = chunks[i]
+        key = item.get("url", "guide")
+        if counts[key] >= 2 or any(x["text"] == item["text"] for x in selected):
+            continue
+        selected.append(item)
+        counts[key] += 1
+        if len(selected) == 5:
+            break
+    return selected,("MiniLM + BM25" if semantics else "BM25 keywords")
 
 
 def search(name, guide, question):
@@ -123,5 +152,47 @@ def search(name, guide, question):
             remote=wiki(title,int(time.time()//3600))
         except FAIL:
             pass
+    if title in RELATED:
+        try:
+            remote = remote + related(title,int(time.time()//3600))
+        except FAIL:
+            pass
     passages,method=rank(name,question,local+remote)
     return passages,method,bool(remote)
+
+# Only curated titles cross the Wikipedia boundary. Include a destination page
+# plus up to two related introductions in one additional Action API request.
+RELATED = {
+    "Sinhagad": ("Battle_of_Sinhagad", "Tanaji_Malusare"),
+    "Shaniwar_Wada": ("Bajirao_I", "Peshwa"),
+    "Aga_Khan_Palace": ("Aga_Khan_III", "Kasturba_Gandhi"),
+    "Purandar_Fort": ("Treaty_of_Purandar_(1665)", "Battle_of_Purandar"),
+    "Lohagad": ("Visapur_Fort", "Treaty_of_Purandar_(1665)"),
+    "Visapur_Fort": ("Lohagad", "Third_Anglo-Maratha_War"),
+    "Rajgad_Fort": ("Shivaji", "Torna_Fort"),
+    "Torna_Fort": ("Rajgad_Fort", "Shivaji"),
+    "Shivneri_Fort": ("Shivaji", "Jijabai"),
+    "Tikona": ("Tung_Fort", "Treaty_of_Purandar_(1665)"),
+    "Tung_Fort": ("Tikona",),
+    "Rajmachi": ("Bhor_Ghat",),
+    "Karnala_Fort": ("Karnala_Bird_Sanctuary",),
+    "Karla_Caves": ("Bhaja_Caves", "Chaitya"),
+    "Bhaja_Caves": ("Karla_Caves", "Bedse_Caves"),
+    "Bedse_Caves": ("Bhaja_Caves", "Karla_Caves"),
+    "Pataleshwar": ("Rashtrakuta_dynasty",),
+    "Raja_Dinkar_Kelkar_Museum": ("Mastani",),
+    "Parvati_Hill": ("Balaji_Baji_Rao",),
+    "Chaturshringi_Temple": ("Navaratri",),
+    "Jejuri": ("Khandoba",),
+    "Korigad": ("Shivaji",),
+    "Matheran": ("Matheran_Hill_Railway",),
+    "Panshet_Dam": ("Khadakwasla_Dam",),
+    "Khadakwasla_Dam": ("Panshet_Dam", "Mutha_River"),
+    "Dagadusheth_Halwai_Ganapati_Temple": ("Ganesh_Chaturthi",),
+}
+
+
+@lru_cache(maxsize=64)
+def related(title, hour):
+    pages = article("|".join(RELATED[title]))["query"]["pages"]
+    return [part for page in pages[:2] for part in split_article(page)[:4]]

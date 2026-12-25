@@ -14,3 +14,8 @@
 .guideForm button{padding:9px 16px}
 .spread .tabs{flex-wrap:wrap;gap:4px 18px}
 @media(max-width:520px){.spread .tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}}
+.guideFollow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#385a50}
+.guideFollow button{padding:8px 14px;border-radius:20px;background:#e4f1eb;color:#145549}
+.guideFollow button[aria-pressed=true]{background:#105949;color:white}
+.askGuide .guideCheck{overflow-wrap:anywhere}
+.askGuide>p{font-size:12px;line-height:1.5;color:#49665a;margin:8px 0}

@@ -12,6 +12,7 @@ class GuideSearchTests(unittest.TestCase):
 
     @patch("guide_search.embed",side_effect=OSError)
     @patch("guide_search.wiki",side_effect=OSError)
+    @patch("guide_search.related",side_effect=OSError)
     def test_offline(self,*args):
         hits,method,online=gs.search("Sinhagad Fort",self.guide,"What is the history?")
         self.assertFalse(online)

@@ -74,7 +74,7 @@ export default function DayPlan({places,location,saved,photo,show,disabled}){
             return <button key={c} aria-pressed={on} onClick={()=>update({interests:on?options.interests.filter(k=>k!==c):[...options.interests,c]})}>{c}</button>
           })}</div>
         </div>
-        <label className="allDay">Trip preference for local AI (optional)
+        <label className="allDay">Optional AI preference · Cloud mode sends this text and route options to Groq. Leave blank to skip. Avoid personal details.
           <input maxLength={160} placeholder="I like old architecture and quiet courtyards" value={options.wish} onChange={e=>update({wish:e.target.value})}/>
         </label>
         <div className="allDay dayCheck">
