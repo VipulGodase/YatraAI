@@ -45,3 +45,9 @@
 .day .routeStats p{margin:5px 0}
 .day .routeStats button{color:#105949;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .day .routeNum{display:inline-grid;place-items:center;border-radius:50%;width:23px;height:23px;color:white;background:#105949;font-weight:700;margin:0 3px 5px 0}
+.dayBudget>div label[hidden]{display:none}
+.day .dayWait{color:#824500;background:#fff2d9;padding:6px 10px;border-radius:8px;margin:5px 0}
+.day .dayHours{margin-top:6px;overflow-wrap:anywhere}
+.day .dayHours a{display:inline;color:#115640;text-decoration:underline;font-size:13px}
+@media(max-width:520px){.day fieldset>label:nth-child(3){grid-column:auto}.day fieldset>label:nth-child(4){grid-column:1/-1}}
+.day input[type=checkbox]{flex:0 0 17px;width:17px;height:17px}
