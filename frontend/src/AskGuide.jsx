@@ -2,6 +2,8 @@ import React,{useState,useRef,useEffect} from 'react'
 import {Compass} from './assets/icons'
 import './AskGuide.css'
 
+const sourceStyle={display:'inline',padding:0,background:'none',color:'#105949',textDecoration:'underline'}
+
 export default function AskGuide({place}){
   const [question,setQuestion]=useState('')
   const [asked,setAsked]=useState('')
@@ -15,7 +17,7 @@ export default function AskGuide({place}){
     if(q.length<2||pending.current)return
     const controller=new AbortController()
     pending.current=controller
-    const timer=setTimeout(()=>controller.abort(),48000)
+    const timer=setTimeout(()=>controller.abort(),100000)
     setBusy(true);setResult(null);setAsked(q);setError('');setQuestion('')
     try{
       const r=await fetch('http://127.0.0.1:8000/guide/ask',{
@@ -38,11 +40,16 @@ export default function AskGuide({place}){
       <button key={q} disabled={busy} onClick={()=>ask(q)}>{q}</button>)}</div>
     <div aria-live="polite">
       {asked&&<div className="asked">{asked}</div>}
-      {busy&&<div role="status">Looking through the guide…</div>}
+      {busy&&<div role="status">Finding passages and checking local AI…</div>}
       {error&&<div role="alert">{error}<button onClick={()=>ask(asked)}>Retry</button></div>}
       {result&&<div className="guideReply">
-        <small>{result.mode==='local'?'YatraAI guide':result.mode==='generated'?'AI answer':result.mode==='excerpts'?'Guide excerpts · AI unavailable':'Guide limit'}</small>
+        <small>{result.mode==='local'?'YatraAI guide':result.mode==='generated'?'AI answer':result.mode==='excerpts'?'Source excerpts':'Guide limit'}</small>
         <p>{result.answer}</p>
+        {result.method&&<div className="guideCheck">{result.method}{result.method!=='Local guide'&&(result.wikipedia?' · Wikipedia + local guide':' · Local guide only')}</div>}
+        {result.excerpts?.some(item=>item.url)&&<div className="guideCheck">
+          <a href={result.excerpts.find(item=>item.url).url} style={sourceStyle} target="_blank" rel="noreferrer">Wikipedia article &amp; contributors ↗</a>
+          {' · '}Shortened passages under <a style={sourceStyle} href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+        </div>}
         {result.nearby?.length>0 && <>
           <ol style={{paddingLeft:22}}>
             {result.nearby.map(p=><li key={p.name} style={{marginBottom:9}}>
@@ -54,7 +61,7 @@ export default function AskGuide({place}){
           <div className="guideCheck">Road distances may be longer. Tap a name to open Google Maps.</div>
         </>}
         {result.excerpts.length>0&&<details open={result.mode!=='generated'}>
-          <summary>Guide passages ({result.excerpts.length})</summary>
+          <summary>Source passages ({result.excerpts.length})</summary>
           {result.excerpts.map(item=><div key={item.label}><b>{item.label}</b> · {item.text}</div>)}
         </details>}
         {result.mode==='generated'&&<div className="guideCheck">Check the passages above for accuracy.</div>}
