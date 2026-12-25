@@ -1,0 +1,31 @@
+.day{margin-top:24px;background:#fffefa;border:1px solid #d7dfd7;border-radius:18px;overflow:hidden;font-size:14px}
+.day summary{background:linear-gradient(100deg,#124a40,#1a6254);color:white;display:flex;align-items:center;padding:18px 24px;font-weight:bold;gap:10px;font-size:18px}
+.day summary svg:first-child{color:#ffca81}
+.day summary svg:last-child{margin-left:auto}
+.day[open] summary svg:last-child{transform:rotate(90deg)}
+.dayBox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding:26px}
+.day fieldset{border:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;align-content:start}
+.day label{font-weight:bold;min-width:0}
+.day input:not([type=checkbox]),.day select{width:100%;margin-top:7px;display:block;min-height:42px;padding:8px;border-radius:9px;border:1px solid #b9d1c6;background:white;font:14px DM;color:#193d32}
+.day input:focus{outline:2px solid #166951}
+.allDay{grid-column:1/-1}
+.dayTags,.dayCheck,.dayCheck label{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.dayTags{margin-top:10px}
+.dayTags button{font-size:13px;padding:7px 14px;border:1px solid #dae2da;border-radius:26px}
+.dayTags button[aria-pressed=true]{background:#105949;color:white}
+.dayCheck{gap:12px}
+.dayCheck input{accent-color:#105949}
+.day p{font-size:13px;line-height:1.5;color:#476257}
+.makeDay{padding:14px;background:#ffbe68;border-radius:30px;color:#163a31}
+.dayOutput{background:#edf4ee;border-radius:15px;padding:20px;line-height:1.5}
+.dayOutput:empty{background:linear-gradient(#09393133,#072d28ad),url('./assets/R1.webp') center/cover;display:flex;align-items:end;color:white;font:30px Play;min-height:170px}
+.dayOutput:empty:after{content:'Your day in Pune'}
+.day h3{font:29px Play;margin:8px 0}
+.stop{margin:12px 0}
+.stop button{width:100%;padding:10px;justify-content:start;text-align:left;background:#fffefa;border-radius:12px;color:#176955;font-size:12px}
+.stop b{display:block;color:#143e32;font-size:16px}
+.stop img{width:58px;height:70px;flex-shrink:0;border-radius:9px}
+.stop svg{flex-shrink:0;margin-left:auto}
+.anotherDay{margin-top:16px;color:#155846}
+@media(max-width:940px){.dayBox{grid-template-columns:100%;padding:16px;gap:15px}.dayOutput:empty{display:none}}
+@media(max-width:520px){.day fieldset{grid-template-columns:1fr 1fr;gap:10px}.day fieldset>label:nth-child(3){grid-column:1/-1}.dayOutput{padding:12px}.stop img{width:42px}.stop svg{display:none}.dayTags button{padding:7px 10px}}

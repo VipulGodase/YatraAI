@@ -156,3 +156,7 @@ from history_guide import router as guide_router
 
 app.include_router(guide_router)
 
+from itinerary import router as itinerary_router
+
+app.include_router(itinerary_router)
+

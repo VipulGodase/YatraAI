@@ -1,3 +1,4 @@
+import DayPlan from "./DayPlan.jsx"
 import AskGuide from './AskGuide.jsx'
 import ForYou from './ForYou.jsx'
 import Weather from './Weather.jsx'
@@ -189,6 +190,7 @@ export default function App(){
       </div>
     </header>
     <main className="wrap" id="explore">
+      <DayPlan key={collection.profile?.id??"guest"} places={places} location={userLocation} saved={ready?saved:[]} photo={photo} show={show} disabled={offline||loading}/>
       {ready && collection.profile && !offline && !loading && !onlySaved && !mapMode && !query.trim() && category==="All" && <ForYou key={collection.profile.id} collection={collection} places={places} photo={photo} show={show}/>}
       <div className="toolbar">
         <div><small>{onlySaved?'YOUR COLLECTION':'EXPLORE THE CITY'}</small>
