@@ -29,3 +29,19 @@
 .anotherDay{margin-top:16px;color:#155846}
 @media(max-width:940px){.dayBox{grid-template-columns:100%;padding:16px;gap:15px}.dayOutput:empty{display:none}}
 @media(max-width:520px){.day fieldset{grid-template-columns:1fr 1fr;gap:10px}.day fieldset>label:nth-child(3){grid-column:1/-1}.dayOutput{padding:12px}.stop img{width:42px}.stop svg{display:none}.dayTags button{padding:7px 10px}}
+.dayBudget,.dayCost{background:#f0f5ef;padding:14px;border-radius:12px}
+.dayBudget>label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.dayBudget input{accent-color:#105949}
+.dayBudget p{margin:10px 0}
+.dayBudget>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:13px}
+.dayBudget>div label{display:flex;flex-direction:column;justify-content:space-between}
+.dayCost{background:#103f36;color:#fff;margin:16px 0;font-size:13px}
+.dayCost>div{display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-variant-numeric:tabular-nums}
+.dayCost>div:first-child{font-size:17px;margin-bottom:10px}
+.dayCost>div:last-child{padding-top:10px;border-top:1px solid #ffffff40;color:#ffca81;margin-top:10px}
+@media(max-width:400px){.dayBudget>div{grid-template-columns:100%}.dayCost>div{flex-wrap:wrap}}
+.day .routeStats{margin:14px 0;padding:14px 16px;border-radius:12px;background:#fff9eb;border:1px solid #ebd5aa}
+.day .routeStats strong{color:#144639;font-size:16px}
+.day .routeStats p{margin:5px 0}
+.day .routeStats button{color:#105949;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.day .routeNum{display:inline-grid;place-items:center;border-radius:50%;width:23px;height:23px;color:white;background:#105949;font-weight:700;margin:0 3px 5px 0}
