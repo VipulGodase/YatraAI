@@ -2,23 +2,23 @@
   "rewrites": [
     {
       "source": "/auth/:path*",
-      "destination": "https://yatraai-backend-wze9.onrender.com/auth/:path*"
+      "destination": "https://yatraai-8dbh.onrender.com/auth/:path*"
     },
     {
       "source": "/places",
-      "destination": "https://yatraai-backend-wze9.onrender.com/places"
+      "destination": "https://yatraai-8dbh.onrender.com/places"
     },
     {
       "source": "/nearby",
-      "destination": "https://yatraai-backend-wze9.onrender.com/nearby"
+      "destination": "https://yatraai-8dbh.onrender.com/nearby"
     },
     {
       "source": "/guide/ask",
-      "destination": "https://yatraai-backend-wze9.onrender.com/guide/ask"
+      "destination": "https://yatraai-8dbh.onrender.com/guide/ask"
     },
     {
       "source": "/itinerary",
-      "destination": "https://yatraai-backend-wze9.onrender.com/itinerary"
+      "destination": "https://yatraai-8dbh.onrender.com/itinerary"
     }
   ]
 }
